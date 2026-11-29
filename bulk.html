@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Bulk add resources | TOA Engineers Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5F1;--sf:#fff;--ink:#16171A;--mu:#6B6C72;--ln:#DEDCD3;--y:#FFD000;--ok:#1F7A4D;--wn:#8A5A00;--wb:#FFF4D1;--bd:#B3261E}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141415;--sf:#1C1C1E;--ink:#EEEDE8;--mu:#9A9AA0;--ln:#2E2E31;--ok:#5CCB92;--wn:#F0B400;--wb:#2A2411;--bd:#FF8A80}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+.w{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+a{color:inherit}.back{font-size:13px;color:var(--mu);text-decoration:none}.back:hover{color:var(--ink)}
+h1{font-size:30px;line-height:1.2;font-weight:600;margin:18px 0 8px;letter-spacing:-.01em}
+.lead{color:var(--mu);max-width:60ch;margin:0 0 8px}
+.step{display:grid;grid-template-columns:36px 1fr;gap:0 14px;padding:30px 0 6px;border-top:1px solid var(--ln);margin-top:26px}
+.n{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 13px/28px "IBM Plex Sans";text-align:center}
+h2{font-size:18px;font-weight:600;margin:2px 0 6px}.step p{margin:0 0 14px;color:var(--mu);max-width:64ch}
+button{font:inherit;font-weight:500;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+button:hover{background:rgba(127,127,127,.12)}button.p{background:var(--y);border-color:var(--y);color:#16171A}button.p:hover{filter:brightness(.95)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.stats{display:flex;flex-wrap:wrap;margin:6px 0 4px;border:1px solid var(--ln);border-radius:10px;background:var(--sf)}
+.stats div{flex:1 1 130px;padding:14px 16px;border-right:1px solid var(--ln)}.stats div:last-child{border:0}
+.stats b{display:block;font:600 24px/1.2 "IBM Plex Sans";font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:var(--mu)}
+.note{font-size:13.5px;color:var(--wn);background:var(--wb);border-radius:8px;padding:9px 12px;margin:10px 0 0;display:none}
+.tabs{display:flex;gap:4px;margin:0 0 12px;border-bottom:1px solid var(--ln)}
+.tabs button{border:0;border-radius:0;border-bottom:2px solid transparent;padding:8px 12px;color:var(--mu)}.tabs button.on{border-color:var(--ink);color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:13.5px;color:var(--mu)}
+select,input[type=text]{font:inherit;font-size:14px;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:7px 9px;max-width:100%}
+.row{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:0 0 8px}.row.off{opacity:.5}.row.look{border-left:3px solid var(--y)}
+.pt{display:flex;gap:10px;align-items:flex-start;font:12.5px/1.5 "IBM Plex Mono",ui-monospace,monospace;color:var(--mu);word-break:break-all}.pt input{margin-top:5px}
+.tag{font:500 12px "IBM Plex Sans";border-radius:6px;padding:1px 8px;margin-left:6px;white-space:nowrap;background:var(--wb);color:var(--wn)}.tag.q{background:rgba(127,127,127,.15);color:var(--mu)}
+.sv{font:12px/1.5 "IBM Plex Mono",monospace;color:var(--ok);margin:4px 0 0 26px;word-break:break-all}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:10px 0 0 26px}.g label{display:block;font-size:12px;color:var(--mu);margin-bottom:2px}.g select,.g input{width:100%}.g .w2{grid-column:span 2}
+.li{padding:8px 0;border-bottom:1px solid var(--ln);font:12.5px/1.5 "IBM Plex Mono",monospace;word-break:break-all}.li small{font:13px "IBM Plex Sans";color:var(--mu);display:block}
+pre{margin:0 0 12px;padding:12px 14px;background:var(--ink);color:var(--bg);border-radius:8px;font:13px/1.5 "IBM Plex Mono",monospace;overflow-x:auto}
+ul.s{margin:0 0 14px;padding-left:18px;color:var(--mu);max-width:64ch}ul.s li{margin:4px 0}ul.s b{color:var(--ink);font-weight:500}code{font:13px "IBM Plex Mono",monospace;background:rgba(127,127,127,.15);padding:1px 5px;border-radius:4px}
+.hide{display:none}@media(max-width:560px){.step{grid-template-columns:1fr}.n{margin-bottom:8px}.g,.sv{margin-left:0}}
+</style></head><body><div class="w">
+<a class="back" href="index.html">Back to the site</a>
+<h1>Add many resources at once</h1>
+<p class="lead">Choose your organised folder. Nothing is uploaded from this page. It reads the file names and shows exactly what the sync program will do with them.</p>
+
+<div class="step"><div class="n">1</div><div><h2>Choose your folder</h2>
+<p>Pick the main folder that holds your Programme, Year, Semester and Course folders.</p>
+<input type="file" id="pick" webkitdirectory multiple hidden><button class="p" id="pb" type="button">Choose folder</button> <span id="sum" style="margin-left:8px;color:var(--mu)"></span>
+<div class="stats hide" id="st"></div><div class="note" id="wn"></div></div></div>
+
+<div class="step hide" id="rev"><div class="n">2</div><div><h2>Check what it decided</h2>
+<p>The program fills in programme, year, semester and course from your folder names. Rows with a yellow edge are guesses or gaps, so start there. Where it cannot tell, it uses “All” so every student still sees the file.</p>
+<div class="tabs" id="tabs"></div><div id="tb"></div><div id="list"></div><button class="hide" id="more" type="button">Show more</button></div></div>
+
+<div class="step hide" id="out"><div class="n">3</div><div><h2>Run the sync program</h2>
+<ul class="s"><li><b>Videos</b> are set aside automatically. The program lists them in a file you can fill with YouTube links later.</li>
+<li><b>Names with symbols</b> such as # ? % &amp; + are cleaned on the copy that goes online. Your originals are untouched.</li>
+<li><b>Upload in batches</b> is automatic. The program copies, labels and pushes to GitHub for you, and continues where it stopped if something fails.</li></ul>
+<p>Open a terminal in your project folder and run:</p><pre id="cmd"></pre>
+<button id="cc" type="button">Copy command</button> <button class="hide" id="dl" type="button">Download my corrections</button>
+<p id="dn" class="hide" style="margin-top:12px">Save the corrections as <code>hub-overrides.json</code> next to <code>hub-sync.mjs</code>. The program reads it automatically.</p></div></div>
+</div>
+<script>
+const PR=["Aerospace","Agricultural","Automobile","Biomedical","Chemical","Civil","Computer","Electrical & Electronic","Geological","Geomatic","Industrial","Marine","Materials","Mechanical","Metallurgical","Petrochemical","Petroleum","Telecommunication"];
+const TY=["Timetables","Past questions","Study materials"];
+const PK=[["Petrochemical",/petro-?chem/],["Petroleum",/petroleum/],["Telecommunication",/telecom/],["Electrical & Electronic",/electrical|electronic|\beee\b|\bee\b/],["Aerospace",/aero/],["Agricultural",/agric/],["Automobile",/automo/],["Biomedical",/biomed/],["Chemical",/chem/],["Civil",/civil/],["Computer",/computer|\bcpe\b/],["Geological",/geolog/],["Geomatic",/geomat/],["Industrial",/industrial/],["Marine",/marine/],["Materials",/^materials?( (eng|sci).*)?$/],["Mechanical",/mechanical|\bmech\b/],["Metallurgical",/metallurg/]];
+const SKIP=/^(\.ds_store|thumbs\.db|desktop\.ini)$|^~\$|^\./i,VID=/\.(mp4|mkv|mov|avi|webm|m4v|wmv|flv|3gp|mpeg|mpg)$/i;
+const CC=/\b[A-Za-z]{2,5}\s?-?\s?(\d{3})[A-Za-z]?\b/;
+let ALIAS={};
+const STEMS=[["aerospace","Aerospace"],["agricultural","Agricultural"],["automobile","Automobile"],["biomedical","Biomedical"],["chemical","Chemical"],["computer","Computer"],["electrical","Electrical & Electronic"],["electronic","Electrical & Electronic"],["geological","Geological"],["geomatic","Geomatic"],["industrial","Industrial"],["materials","Materials"],["mechanical","Mechanical"],["metallurgical","Metallurgical"],["petrochemical","Petrochemical"],["petroleum","Petroleum"],["telecommunication","Telecommunication"],["telecom","Telecommunication"]];
+function lev(a,b){const p=[];for(let j=0;j<=b.length;j++)p[j]=j;for(let i=1;i<=a.length;i++){let d=p[0];p[0]=i;for(let j=1;j<=b.length;j++){const t=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,d+(a[i-1]===b[j-1]?0:1));d=t}}return p[b.length]}
+const MB=1048576,UNSAFE=/[#?%&+'"<>:*|\\]/;
+const mb=n=>n>=MB?(n/MB).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+const takeout=s=>s.replace(/-\d{8}T\d{6}Z-\d+-\d+$/i,"");
+function safe(s){return s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/&/g," and ").replace(/\+/g," plus ").replace(/#/g," no ").replace(/%/g," percent ").replace(/[^A-Za-z0-9._ -]+/g,"").replace(/\s+/g,"-").replace(/-{2,}/g,"-").replace(/^[-.]+|[-.]+$/g,"").slice(0,80)||"item"}
+function safePath(rel,used){const p=rel.split("/"),n=p.pop(),i=n.lastIndexOf("."),ext=i>0?n.slice(i).toLowerCase().replace(/[^a-z0-9.]/g,""):"",base=safe(i>0?n.slice(0,i):n),dir=p.map(s=>safe(takeout(s))).join("/"),pre=dir?dir+"/":"";let out=pre+base+ext,k=2;while(used.has(out.toLowerCase()))out=pre+base+"-"+(k++)+ext;used.add(out.toLowerCase());return out}
+function detect(rel){
+ const parts=rel.split("/"),name=parts.pop(),segs=parts.map(takeout),all=segs.concat([name]);
+ const r={prog:"",yr:"",sm:"All",type:"Study materials",course:"",guess:false};
+ segs.concat([name.replace(/\.[^.]+$/,"")]).forEach(function(s,ix){const t=s.toLowerCase().replace(/[_-]+/g," ").trim();
+  if(!r.prog){if(/(^|\s)(all|general|common)(\s|$)/.test(t))r.prog="All";else{for(const k in ALIAS)if((" "+t+" ").includes(" "+k.toLowerCase()+" ")){r.prog=ALIAS[k];break}
+   if(!r.prog)for(let i=0;i<PK.length;i++)if(PK[i][1].test(t)){r.prog=PK[i][0];break}
+   if(!r.prog)t.split(" ").forEach(w=>{if(!r.prog&&w.length>=5)for(const st of STEMS)if(lev(w,st[0])<=(w.length>=9?2:1)){r.prog=st[1];break}})}}
+  let m;if(!r.yr){if(m=t.match(/(?:^|[^a-z])(?:year|yr|y)\s*([1-4])(?!\d)/)||t.match(/\blevel\s*([1-4])00\b/)||t.match(/^l?([1-4])00(\s*level)?$/))r.yr=m[1];else if(m=t.match(/\b(first|second|third|fourth|1st|2nd|3rd|4th)\s*year\b/))r.yr={first:1,second:2,third:3,fourth:4,"1st":1,"2nd":2,"3rd":3,"4th":4}[m[1]]+""}
+  if(r.sm==="All"){if(m=t.match(/(?:^|[^a-z])(?:sem(?:ester)?|s)\s*([12])(?!\d)/))r.sm=m[1];else if(m=t.match(/\b(first|1st|second|2nd)\s*sem/))r.sm=/^(first|1st)/.test(m[1])?"1":"2"}
+  if(ix<segs.length&&!r.course&&CC.test(s)&&!/year|level|sem|^l?[1-4]00$/.test(t))r.course=s.replace(/[_]+/g," ").trim()});
+ const lo=all.join(" ").toLowerCase();
+ if(/time ?table|schedule/.test(lo))r.type="Timetables";else if(/past ?(?:q|paper)|\bpq\b|exam|quiz|mid ?sem|trial|\btest\b|questions?/.test(lo))r.type="Past questions";
+ const nm=name.replace(/\.[^.]+$/,"").replace(/[_]+/g," ").replace(/\s+/g," ").trim();
+ if(!r.course){const m2=nm.match(CC);if(m2)r.course=m2[0].replace(/^([A-Za-z]+)\s?-?\s?(\d)/,"$1 $2")}
+ if(!r.course){for(let i=segs.length-1;i>=0;i--){const t=segs[i].toLowerCase();if(!/^(resources?|files?|uploads?|folder|new folder|documents?|my files)$/.test(t)&&!/year|level|sem|^l?\d00|past|slide|note|material|time ?table|exam|lecture|video|pdf|academic/.test(t)&&PK.every(p=>!p[1].test(t.replace(/[_-]+/g," ")))&&!/^(all|general|common)/.test(t)){r.course=segs[i].replace(/[_]+/g," ").trim();break}}}
+ const cm=(r.course+" "+nm).match(CC);
+ if(cm){if(!r.yr&&/^[1-4]/.test(cm[1])){r.yr=cm[1][0];r.guess=true}if(r.sm==="All"&&/[12]$/.test(cm[1])){r.sm=cm[1][2];r.guess=true}}
+ if(r.sm==="All"){const m3=nm.toLowerCase().match(/\b(?:sem(?:ester)?)\s*([12])\b/);if(m3)r.sm=m3[1]}
+ if(r.prog==="All"&&!r.yr)r.yr="All";
+ r.look=!r.prog||!r.yr||r.guess;r.prog=r.prog||"All";r.yr=r.yr||"All";r.title=nm;return r}
+
+const MAXF=95*MB,BUD=900*MB;
+let rows=[],vids=[],big=[],ov={},tab="look",shown=100,root="";
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const opt=(a,v)=>a.map(x=>"<option"+(String(x)===String(v)?" selected":"")+">"+esc(x)+"</option>").join("");
+$("pb").onclick=()=>$("pick").click();
+$("pick").onchange=function(){
+ const fs=[...this.files].filter(f=>!SKIP.test(f.name)).sort((a,b)=>a.webkitRelativePath<b.webkitRelativePath?-1:1),used=new Set();
+ rows=[];vids=[];big=[];ov={};tab="look";shown=100;root=fs.length?fs[0].webkitRelativePath.split("/")[0]:"";
+ fs.forEach(f=>{const rel=f.webkitRelativePath,d=detect(rel);
+  if(VID.test(f.name)){vids.push({rel,size:f.size});return}
+  if(f.size>MAXF){big.push({rel,size:f.size});return}
+  const link="files/"+safePath(rel,used);rows.push({rel,size:f.size,link,prog:d.prog,yr:d.yr,sm:d.sm,type:d.type,course:d.course,title:d.title,look:d.look,guess:d.guess,fix:UNSAFE.test(rel),inc:true})});
+ const tot=rows.reduce((a,r)=>a+r.size,0);
+ $("sum").textContent=fs.length?fs.length+" files found, "+mb(fs.reduce((a,f)=>a+f.size,0)):"No files found.";
+ $("st").classList.toggle("hide",!fs.length);$("rev").classList.toggle("hide",!rows.length);$("out").classList.toggle("hide",!rows.length);
+ $("st").innerHTML=[[rows.length,"ready to add"],[vids.length,"videos set aside"],[rows.filter(r=>r.fix).length,"names cleaned"],[rows.filter(r=>r.look).length,"need a look"],[big.length,"too big for GitHub"]].map(s=>"<div><b>"+s[0]+"</b><span>"+s[1]+"</span></div>").join("");
+ const w=tot>BUD?["Together the files add up to "+mb(tot)+". The program stops at 900 MB by default so the project stays within GitHub’s recommended size. The rest are listed in a report so you can host them on Google Drive."]:[];
+ $("wn").style.display=w.length?"block":"none";$("wn").textContent=w.join(" ");
+ $("cmd").textContent='node hub-sync.mjs "'+root+'"';
+ fetch("resources.json?v="+Date.now()).then(r=>r.ok?r.text():"").then(t=>{try{const have={};JSON.parse(t.replace(/,\s*([\]}])/g,"$1")).resources.forEach(x=>have[x.link]=1);rows.forEach(r=>{if(have[r.link]){r.inc=false;r.dup=true}})}catch(e){}draw()}).catch(draw)};
+function setTab(t){tab=t;shown=100;draw()}
+function draw(){
+ const lk=rows.filter(r=>r.look&&!r.dup),left=vids.length+big.length;
+ if(tab==="look"&&!lk.length)tab="all";
+ $("tabs").innerHTML=[["look","Needs a look ("+lk.length+")"],["all","All files ("+rows.length+")"],["left","Left out ("+left+")"]].map(t=>'<button class="'+(tab===t[0]?"on":"")+'" data-t="'+t[0]+'">'+t[1]+"</button>").join("");
+ [].forEach.call($("tabs").children,b=>b.onclick=()=>setTab(b.dataset.t));
+ $("tb").innerHTML=tab==="all"?'<div class="bar">Set for every row:<select id="ap"><option value="">Programme</option>'+opt(["All"].concat(PR),"")+'</select><select id="ay"><option value="">Year</option>'+opt(["All",1,2,3,4],"")+'</select><select id="as"><option value="">Semester</option>'+opt(["All",1,2],"")+'</select><button id="aa" type="button">Apply</button></div>':"";
+ if($("aa"))$("aa").onclick=()=>{const p=$("ap").value,y=$("ay").value,s=$("as").value;rows.forEach(r=>{if(p)edit(r,"prog",p);if(y)edit(r,"yr",y);if(s)edit(r,"sm",s)});draw()};
+ if(tab==="left"){
+  $("list").innerHTML=(vids.length?'<p style="margin:0 0 4px;color:var(--mu)">Videos. Upload these to YouTube, then add the links to the report the program saves.</p>'+vids.map(v=>'<div class="li">'+esc(v.rel)+"<small>"+mb(v.size)+"</small></div>").join(""):"")+(big.length?'<p style="margin:14px 0 4px;color:var(--mu)">Over 95 MB. GitHub refuses files this large. Use Google Drive links for these.</p>'+big.map(v=>'<div class="li">'+esc(v.rel)+"<small>"+mb(v.size)+"</small></div>").join(""):"")||"<p>Nothing was left out.</p>";
+  $("more").classList.add("hide");return}
+ const vis=(tab==="look"?lk:rows);
+ $("list").innerHTML=vis.slice(0,shown).map(r=>{const i=rows.indexOf(r);
+  return '<div class="row'+(r.inc?"":" off")+(r.look&&!r.dup?" look":"")+'" data-i="'+i+'"><label class="pt"><input type="checkbox" data-k="inc"'+(r.inc?" checked":"")+"><span>"+esc(r.rel)+"</span></label>"
+  +'<div style="margin-left:26px;margin-top:2px">'+(r.dup?'<span class="tag q">already on the site</span>':"")+(r.fix?'<span class="tag q">name cleaned</span>':"")+(r.guess?'<span class="tag">guessed from course code</span>':"")+(r.look&&!r.guess?'<span class="tag">could not tell, using All</span>':"")+"</div>"
+  +(r.fix?'<div class="sv">saved as '+esc(r.link)+"</div>":"")
+  +'<div class="g"><div><label>Programme</label><select data-k="prog">'+opt(["All"].concat(PR),r.prog)+'</select></div><div><label>Year</label><select data-k="yr">'+opt(["All",1,2,3,4],r.yr)+'</select></div><div><label>Semester</label><select data-k="sm">'+opt(["All",1,2],r.sm)+'</select></div><div><label>Type</label><select data-k="type">'+opt(TY,r.type)+'</select></div><div class="w2"><label>Course</label><input type="text" data-k="course" value="'+esc(r.course)+'"></div><div class="w2"><label>Title</label><input type="text" data-k="title" value="'+esc(r.title)+'"></div></div></div>'}).join("")||"<p>No files to show.</p>";
+ $("more").classList.toggle("hide",vis.length<=shown);
+ [].forEach.call($("list").querySelectorAll("[data-k]"),e=>e.onchange=()=>{const r=rows[+e.closest(".row").dataset.i],k=e.dataset.k;if(k==="inc"){r.inc=e.checked;(ov[r.rel]=ov[r.rel]||{}).skip=!e.checked}else edit(r,k,e.value);if(k==="inc"||k==="prog"||k==="yr")r.look=false;draw()});
+ const n=Object.keys(ov).length;$("dl").classList.toggle("hide",!n);$("dn").classList.toggle("hide",!n)}
+function edit(r,k,v){r[k]=v;(ov[r.rel]=ov[r.rel]||{})[k]=v}
+$("more").onclick=()=>{shown+=100;draw()};
+$("cc").onclick=()=>{const t=$("cmd").textContent,ok=()=>$("cc").textContent="Copied";navigator.clipboard?navigator.clipboard.writeText(t).then(ok):ok()};
+$("dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(ov,null,1)],{type:"application/json"}));a.download="hub-overrides.json";a.click()};
+</script></body></html>

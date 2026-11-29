@@ -1,0 +1,4 @@
+node_modules
+hub-report
+resources.backup-*.json
+.vercel

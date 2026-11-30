@@ -1,3 +1,0 @@
-".\Objects\try.obj" 
-TO ".\Objects\try" 
-PRINT(".\Listings\try.m51")
